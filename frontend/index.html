@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+*{
+
+padding:0;
+margin:0;
+box-sizing: border-box;
+
+}
+html,body{
+height:100vh;
+width:100vw;
+
+
+}
+body{
+    background-color: #FF8B51;
+    display:flex;
+    flex-direction:column;
+
+    
+}
+.topbar{
+    background-color: #FF8B51;
+height:60px;
+
+}
+.maingrid{
+    background-color: #FF8B51;
+    flex:1;
+    width:100%;
+
+display:flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+row-gap:30px;
+
+}
+.input{
+background-color: #F7BCBC;
+outline:none;
+border:none;
+padding:10px;
+width:400px;
+border-radius:12px;
+font-weight: 700;
+font-size:large;
+height:60px;
+color:black;
+font-family:"inter";
+
+}
+.input:focus{
+
+    border:2px solid black;
+
+}
+
+h3{
+
+    color:white;
+font-family:"inter";
+
+}
+.output{
+border-radius:12px;
+width:400px;
+height: 60px;
+padding:12px 24px;
+
+    border:1px solid;
+}
+
+.form{
+
+    display: flex;
+    flex-direction: column;
+    gap:10px;
+
+    
+}
+.btn
+{
+
+    padding:0.5rem 1.5rem;
+    border-radius:12px;
+    background-color: #F7BCBC;
+    font-weight: 700;
+    font-size:large;
+
+    
+}
+.btn:active{
+
+
+    background-color: #F7BCBC22;
+}
+    </style>
+</head>
+<body>
+<header class="topbar"></header>
+<main class="maingrid">
+   <form class="form" action="">
+<input class="input" name="url" placeholder="enter your url" type="text">
+<button type="submit" class="btn">submit</button>
+</form>
+<div class="output">
+<h3>your shortened url is </h5>
+<p></p>
+</div>
+</main>
+ 
+<script>
+const button=document.querySelector('.btn');
+
+const form=document.querySelector('.form');
+form.addEventListener('submit',async(e)=>{
+e.preventDefault();
+let data=new FormData(e.target)
+;
+data=Object.fromEntries(data);
+const response=await fetch('http://localhost:8000',{
+method:'post',body:JSON.stringify(data),
+headers:{
+'Content-Type':'application/json'
+}
+})
+
+const body=document.querySelector('body');
+const json=await response.json();
+const  output=document.querySelector('.output>h3');
+output.textContent=`your shortened url is http://localhost:8000/${json.shortid}`
+
+
+})
+
+
+</script>
+</body>
